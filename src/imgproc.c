@@ -113,4 +113,39 @@ void resize(BYTE** const src, BYTE** const dst,
     }
 }
 
+void medianFilter(BYTE** const src, BYTE** const dst,
+                  const LONG oW, const LONG oH) {
+    LONG r, c;
+    for (r = 0; r < oH; ++r) {
+        for (c = 0; c < oW; ++c) {
+            BYTE buf[9];
+            LONG idx = 0;
+            LONG dr, dc;
+            for (dr = -1; dr <= 1; ++dr) {
+                for (dc = -1; dc <= 1; ++dc) {
+                    LONG nr = r + dr;
+                    LONG nc = c + dc;
+                    if (nr < 0) nr = 0;
+                    if (nr >= oH) nr = oH - 1;
+                    if (nc < 0) nc = 0;
+                    if (nc >= oW) nc = oW - 1;
+                    buf[idx++] = src[nr][nc];
+                }
+            }
+            // Sort the 3x3 neighborhood
+            LONG i, j;
+            for (i = 0; i < 8; ++i) {
+                for (j = 0; j < 8 - i; ++j) {
+                    if (buf[j] > buf[j + 1]) {
+                        BYTE tmp = buf[j];
+                        buf[j] = buf[j + 1];
+                        buf[j + 1] = tmp;
+                    }
+                }
+            }
+            dst[r][c] = buf[4];
+        }
+    }
+}
+
 #endif

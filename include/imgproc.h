@@ -79,4 +79,17 @@ void resize(BYTE** const src, BYTE** const dst,
             const LONG nW, const LONG nH,
             const float inv_scale);
 
+/**
+ * @brief Apply a 3x3 median filter to an image.
+ *
+ * @param src Input image array
+ * @param dst Output image array
+ * @param oW Input image width
+ * @param oH Input image height
+ *
+ * @warning Only capable of 8-bit greyscale image.
+ */
+void medianFilter(BYTE** const src, BYTE** const dst,
+                  const LONG oW, const LONG oH);
+
 #endif /* _IMGPROC_H_ */
